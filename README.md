@@ -4,7 +4,7 @@ A responsive, real-time dashboard for organizing and monitoring a competitive pr
 
 ## 🔗 Deployment Link
 
-> _Add your Vercel URL here after deploying, e.g.: https://codechef-contest-control.vercel.app_
+> _Add your Vercel URL here after deploying, e.g.: https://contest-control-center-black.vercel.app
 
 ---
 
