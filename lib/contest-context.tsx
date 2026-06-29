@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useEffect, useState, useCallback } from 'react';
-import { Participant, Submission, Problem, Activity, ContestMode, RejudgeHistory, Verdict } from './types';
+import { Participant, Submission, Problem, Activity, ContestMode, RejudgeHistory, Verdict, ContestStats } from './types';
 import { getInitialData, getContestStats, getRecentActivities } from './mock-data';
 import { recalculateLeaderboard } from './utils-contest';
 import { INSTITUTIONS, COUNTRIES, LANGUAGES } from './constants';
@@ -21,7 +21,7 @@ interface ContestContextType {
   problems: Problem[];
   activities: Activity[];
   contestMode: ContestMode;
-  stats: any;
+  stats: ContestStats;
   rejudgeHistory: RejudgeHistory[];
   isMounted: boolean;
   setContestMode: (mode: ContestMode) => void;
@@ -51,7 +51,7 @@ export function ContestProvider({ children }: { children: React.ReactNode }) {
     const { participants: initParticipants, submissions: initSubmissions, problems: initProblems } = getInitialData();
     setProblems(initProblems);
     setSubmissions(initSubmissions);
-    setParticipants(recalculateLeaderboard(initParticipants, initSubmissions, initProblems));
+    setParticipants(recalculateLeaderboard(initParticipants, initSubmissions));
     setActivities(getRecentActivities(initParticipants, 15));
     setIsMounted(true);
   }, []);
@@ -137,8 +137,8 @@ export function ContestProvider({ children }: { children: React.ReactNode }) {
   // without adding them to the dependency array (which would cause an infinite loop).
   useEffect(() => {
     if (!isMounted) return;
-    setParticipants(prev => recalculateLeaderboard(prev, submissions, problems));
-  }, [submissions, isMounted]); // problems is stable after mount
+    setParticipants(prev => recalculateLeaderboard(prev, submissions));
+  }, [submissions, isMounted]);
 
   // Handle freeze mode
   const setContestMode = useCallback((mode: ContestMode) => {

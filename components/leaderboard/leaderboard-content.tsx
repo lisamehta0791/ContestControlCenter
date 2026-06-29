@@ -8,7 +8,7 @@ import { LeaderboardTable } from './leaderboard-table';
 import { LeaderboardPodium } from './leaderboard-podium';
 import { Pagination } from '@/components/ui/pagination';
 import { Card } from '@/components/ui/card';
-import { Trophy, RefreshCw, Lock, Unlock, Download } from 'lucide-react';
+import { Trophy, Lock, Unlock, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';

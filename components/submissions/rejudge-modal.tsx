@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { Submission, Verdict } from '@/lib/types';
 import { Button } from '@/components/ui/button';
-import { Select } from '@/components/ui/select';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { X } from 'lucide-react';

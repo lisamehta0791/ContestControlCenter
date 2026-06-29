@@ -34,7 +34,7 @@ export function LeaderboardTable({ participants }: LeaderboardTableProps) {
           </tr>
         </thead>
         <tbody>
-          {participants.map((participant, idx) => {
+          {participants.map(participant => {
             // Calculate accuracy rate
             const totalParticipantSubmissions = participant.submissions.length;
             const acceptedSubmissions = participant.submissions.filter(

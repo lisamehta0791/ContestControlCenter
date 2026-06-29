@@ -1,4 +1,4 @@
-import { Participant, Submission, FilterOptions, SubmissionFilters, Problem, ContestStatusValue } from './types';
+import { Participant, Submission, FilterOptions, SubmissionFilters, ContestStatusValue } from './types';
 import { CONTEST_START_TIME, CONTEST_END_TIME, PENALTY_PER_WRONG_ATTEMPT_MINUTES } from './constants';
 
 /**
@@ -43,8 +43,7 @@ export function calculateParticipantStats(
   participantName: string,
   institution: string,
   country: string,
-  submissions: Submission[],
-  problems: Problem[]
+  submissions: Submission[]
 ): Partial<Participant> {
   // Filter submissions for this participant
   const participantSubmissions = submissions.filter(s => s.participantId === participantId);
@@ -103,13 +102,12 @@ export function calculateParticipantStats(
  */
 export function recalculateLeaderboard(
   participants: Participant[],
-  submissions: Submission[],
-  problems: Problem[]
+  submissions: Submission[]
 ): Participant[] {
   // Calculate stats for all participants
   const updatedParticipants = participants.map(p => ({
     ...p,
-    ...calculateParticipantStats(p.id, p.name, p.institution, p.country, submissions, problems),
+    ...calculateParticipantStats(p.id, p.name, p.institution, p.country, submissions),
   }));
 
   const sorted = [...updatedParticipants].sort((a, b) => {

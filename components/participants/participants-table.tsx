@@ -1,8 +1,8 @@
 'use client';
 
 import { Participant } from '@/lib/types';
-import { formatDate, getTimeAgo, formatPenalty } from '@/lib/utils-contest';
-import { ChevronUp, ChevronDown } from 'lucide-react';
+import { getTimeAgo, formatPenalty } from '@/lib/utils-contest';
+import { ChevronDown } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 interface ParticipantsTableProps {
@@ -65,7 +65,7 @@ export function ParticipantsTable({
           </tr>
         </thead>
         <tbody>
-          {participants.map((participant, idx) => (
+          {participants.map(participant => (
             <tr
               key={participant.id}
               className="border-b border-border/50 hover:bg-background/50 transition-colors"

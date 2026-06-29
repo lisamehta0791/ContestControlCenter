@@ -1,6 +1,6 @@
 # CodeChef Contest Control Center
 
-A responsive, real-time dashboard for organizing and monitoring a competitive programming contest. Built with React 19 + Next.js 16, entirely on mock data — no backend required.
+A responsive, real-time dashboard for organizing and monitoring a competitive programming contest. Built with React 19 + Next.js 15, entirely on mock data — no backend required.
 
 ## 🔗 Deployment Link
 
@@ -29,7 +29,7 @@ A responsive, real-time dashboard for organizing and monitoring a competitive pr
 | Tool | Purpose |
 |------|---------|
 | **React 19** | UI library |
-| **Next.js 16** (App Router) | Framework + routing |
+| **Next.js 15** (App Router) | Framework + routing |
 | **TypeScript** | Full type safety |
 | **Tailwind CSS 4** | Utility-first styling |
 | **@base-ui/react** | Headless accessible primitives (Select, etc.) |
@@ -46,7 +46,7 @@ No backend. No database. All data is generated client-side via `lib/mock-data.ts
 
 ### Prerequisites
 - **Node.js 18+** — verify with `node -v`
-- **pnpm** (recommended) — install with `npm i -g pnpm`
+- **npm** (ships with Node) — or `pnpm`/`yarn` if you prefer; a `pnpm-lock.yaml` is committed for that path
 
 ### Run Locally
 
@@ -56,12 +56,12 @@ git clone https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
 cd YOUR_REPO_NAME
 
 # 2. Install dependencies
-pnpm install
-# or: npm install
+npm install
+# or: pnpm install
 
 # 3. Start the dev server
-pnpm dev
-# or: npm run dev
+npm run dev
+# or: pnpm dev
 
 # 4. Open in browser
 # http://localhost:3000
@@ -70,8 +70,8 @@ pnpm dev
 ### Production Build
 
 ```bash
-pnpm build
-pnpm start
+npm run build
+npm start
 ```
 
 ---

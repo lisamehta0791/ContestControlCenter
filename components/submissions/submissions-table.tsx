@@ -1,7 +1,7 @@
 'use client';
 
 import { Submission } from '@/lib/types';
-import { formatDate, getTimeAgo, getVerdictColor } from '@/lib/utils-contest';
+import { getTimeAgo, getVerdictColor } from '@/lib/utils-contest';
 import { ChevronDown, RotateCw } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
